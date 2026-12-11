@@ -151,6 +151,13 @@ The entries below describe development history. The active release is **1.010**.
 * Keep 2.001 and 2.002 as archived explorations; use 2.000 by default in the specimen and downloads.
 * Make later exploratory shape-difference floors opt-in; retain all outline, spacing, coverage, clipping and cross-format consistency checks for the selected baseline.
 
+## [1.3.0](https://github.com/jiangxue-analysis/tsing-font/compare/v1.2.0...v1.3.0) (2026-12-11)
+
+
+### Features
+
+* add use new tsing font version 2 ([65e711e](https://github.com/jiangxue-analysis/tsing-font/commit/65e711e4abb8ffbf8823738c7fdf296ef6637ca4))
+
 ## 2.0.2 — 2026-10-22
 
 ### Precision industrial direction
