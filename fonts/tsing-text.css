@@ -1,0 +1,64 @@
+/* Tsing Text 1.010: seven actual static weights. Load only the weights you use. */
+
+@font-face {
+  font-family: "Tsing Text";
+  src: url("./woff2/TsingText-ExtraLight.woff2?v=1.010-final") format("woff2"),
+       url("./woff/TsingText-ExtraLight.woff?v=1.010-final") format("woff");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tsing Text";
+  src: url("./woff2/TsingText-Light.woff2?v=1.010-final") format("woff2"),
+       url("./woff/TsingText-Light.woff?v=1.010-final") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tsing Text";
+  src: url("./woff2/TsingText-Regular.woff2?v=1.010-final") format("woff2"),
+       url("./woff/TsingText-Regular.woff?v=1.010-final") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tsing Text";
+  src: url("./woff2/TsingText-Medium.woff2?v=1.010-final") format("woff2"),
+       url("./woff/TsingText-Medium.woff?v=1.010-final") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tsing Text";
+  src: url("./woff2/TsingText-Bold.woff2?v=1.010-final") format("woff2"),
+       url("./woff/TsingText-Bold.woff?v=1.010-final") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tsing Text";
+  src: url("./woff2/TsingText-ExtraBold.woff2?v=1.010-final") format("woff2"),
+       url("./woff/TsingText-ExtraBold.woff?v=1.010-final") format("woff");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tsing Text";
+  src: url("./woff2/TsingText-Black.woff2?v=1.010-final") format("woff2"),
+       url("./woff/TsingText-Black.woff?v=1.010-final") format("woff");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}

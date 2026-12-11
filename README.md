@@ -1,36 +1,94 @@
+# Tsing
 
-![207](https://github.com/iepn/tsing-font/assets/57232813/4148d470-8adb-4c3d-9ee1-63e618acab0a)
+**Install [fonts/TsingText-family.ttc](fonts/TsingText-family.ttc). This one file contains all seven weights of the final Tsing Text family.**
 
+Tsing Text 1.010 is a wide geometric English typeface with independent lowercase letters. It contains **109 characters**: A-Z, a-z, 0-9, English punctuation, spaces and selected symbols.
 
-This is a relatively monospaced font composed of equal-sized squares. The letters are evolved from 9x9 squares, with a space of 91x61; the numbers are 11x11, with a space of 61x61, creating a fascinating visual experience for the font.
+- [Install all seven weights](fonts/TsingText-family.ttc) - one TTC file.
+- [Download the complete family](fonts/TsingText-family.zip) - TTC, TTF, WOFF, WOFF2, CSS and license.
+- [Try it in the browser](index.html#try).
+- [Read the installation and build guide](docs/text-family.md).
+- [See the exact character coverage](docs/english-coverage.json).
 
-*The font shown in the image may be an outdated overview of fonts that have not been updated to the latest version. We only update the image with fonts every major version, so it may be outdated.
+![Tsing Text: seven weights](preview/text-weights.png)
 
+The family retains its selected wide capitals, square turns and native spacing. Text includes real a-z lowercase outlines and tabular figures.
 
-### Issues
-This font is still under maintenance (which means we will quickly respond to any [issues](https://github.com/iepn/Tsing/issues) submitted!), At the initial stage, we have provided support for basic uppercase English letters and commonly used symbols. 
+| Weight | CSS value |
+| --- | ---: |
+| ExtraLight | 200 |
+| Light | 300 |
+| Regular | 400 |
+| Medium | 500 |
+| Bold | 700 |
+| ExtraBold | 800 |
+| Black | 900 |
 
-If you want us to support some other letters, you can submit them through [issues](https://github.com/iepn/Tsing/issues)!
+For smaller interface labels, start with Medium at 16 px and check the actual screen and background. ExtraLight and Black work best at larger sizes. This remains a wide geometric design for short text and display use.
 
-We guarantee to reply to you in a timely manner and update our progress on this issue in the next version.
+Current specimens: [small sizes](preview/text-small-size.png) and [seven weights](preview/text-weights.png). Both use the final release fonts at native pixel sizes.
 
-### Contributing
+## Where the files are
 
-![208](https://github.com/iepn/tsing-font/assets/57232813/70a606f7-abc4-41e4-8c2a-18684bcc8107)
+```text
+fonts/
+  TsingText-family.ttc      Install this file for all seven weights
+  TsingText-family.zip      Complete portable package
+  tsing-text.css            Web stylesheet, WOFF2 with WOFF fallback
+  ttf/                     Seven individual desktop fonts
+  woff/                    Seven WOFF webfonts
+  woff2/                   Seven WOFF2 webfonts
+sources/
+  display/Tsing.bf          Original capital master used by the builder
+  text-latin/              Seven editable Text masters
+assets/                    Website styles, scripts and animation library
+preview/                   Two current specimens and their renderer
+tools/                     Font builders, validators and local web server
+docs/                      Family guide, coverage and validation records
+```
 
+The format folders contain the same final designs in different file formats. Use the TTC for installation, or choose an individual TTF if an application requires it. WOFF2 and WOFF are for websites. The original capital master is a build input, not a second released family.
 
-If you love this project or the design style, you can open our [Figma file](https://www.figma.com/community/file/1369266571672278927/tsing-font) using Figma, where you can find the materials needed to build various fonts (since letters are made of several elements).
+## Installation and web use
 
-You can redesign the characters or symbols that you need or that you think are flawed, using the materials we provided, then save the file as a copy and give feedback to us through PR or [issues](https://github.com/iepn/Tsing/issues).
+Install [TsingText-family.ttc](fonts/TsingText-family.ttc), then select **Tsing Text** and a weight in your design application. This collection contains seven static fonts; it is not a variable font.
 
-We will respond to you as soon as possible and include your contribution in the next release, and thank you for your efforts, also we will become friends and exchange design [issues](https://github.com/iepn/Tsing/issues).
+For a website, copy the required files from `fonts/woff2/` and `fonts/woff/` with [tsing-text.css](fonts/tsing-text.css). The stylesheet tries WOFF2 first and WOFF as a fallback:
 
-If you want to learn font design, after designing in Figma, you can group it and copy it as svg. Then you can replace the corresponding letters in [Birdfont](https://birdfont.org/) and package it, so you will have your own font.
+```html
+<link rel="stylesheet" href="./fonts/tsing-text.css">
+```
 
-[Birdfont](https://birdfont.org/) is a very simple and lightweight font design software, you can learn it quickly by reading [Create a ligature in Birdfont](https://youtu.be/S6rsphadADY)
+```css
+body {
+  font-family: "Tsing Text", sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+```
 
-If you're reading this, please pay attention to [Johan Mattsson
-](https://github.com/johanmattssonm), this quiet guy. It's surprising that such a perfect font design software has only around 400 stars.
+## Local preview and builds
 
-### SIL Open Font License
-I know you're probably wondering about the licensing for the font. I can assure you that we use the [SIL Open Font License](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL) for Dimension-Build Font. This means you can use it for free, whether you're an individual, an organization, or a commercial entity."
+The homepage uses real local webfonts, live typesetting controls, seven weight choices, character copying and local GSAP animation. Entered text stays in the browser. Layouts support mobile screens and reduced-motion settings.
+
+```powershell
+python -m pip install -r tools/requirements.txt
+python tools/build_text_family.py
+python tools/validate_text_family.py
+python tools/validate_collection.py --json docs/text-collection-validation.json
+python tools/check_site.py
+python preview/render_text_family.py
+python tools/preview_site.py --port 8765
+```
+
+Open `http://127.0.0.1:8765/`. The site itself needs no build step. To package existing fonts again without redrawing them, run `python tools/build_text_family.py --package-only`.
+
+Editable Text sources live in `sources/text-latin/`; the original capital master is `sources/display/Tsing.bf`. Builds use these project sources. See the [build guide](docs/text-family.md) before editing sources. `.cache/` contains disposable build intermediates and local dependencies; it is excluded from Git.
+
+Deploy `index.html`, `assets/`, `fonts/`, `docs/english-coverage.json`, `docs/text-family.md`, `licenses/TsingText-OFL.txt`, `license`, `img/favicon.ico`, `robots.txt`, `sitemap.xml`, `sources/display/Tsing.bf` for the Source download, and the two current specimen PNGs with their relative paths intact. Development caches and the remaining source/build files are not required by the published page.
+
+## Contributing and license
+
+Report issues or propose glyph changes through the [project repository](https://github.com/iepn/tsing-font). The original construction material is available in the project's [Figma community file](https://www.figma.com/community/file/1369266571672278927/tsing-font). Source files can be edited with [Birdfont](https://birdfont.org/).
+
+Tsing is distributed under the [SIL Open Font License 1.1](licenses/TsingText-OFL.txt). Bundled animation software has its own notices in [assets/vendor/README.md](assets/vendor/README.md).

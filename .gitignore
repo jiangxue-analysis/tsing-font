@@ -1,1 +1,50 @@
+# Rebuildable local dependencies, intermediates and checks.
+/.cache/
+/.tools/
+/original/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Generated build/validation reports; keep coverage and frozen design inputs.
+/docs/*-build.json
+/docs/*-validation.json
+
+# Atomic packaging intermediates; final TTC/TTF/WOFF/WOFF2 and ZIP stay tracked.
+/fonts/*.building.*
+
+# Optional vendor debug maps, not required to run the website.
+/assets/vendor/*.map
+
+# Local editor settings, environment files and temporary output.
+/.vscode/
+/.idea/
+/.vs/
+.env
+.env.*
+!.env.example
+!.env.template
+*.log
+*.tmp
+*.temp
+*.bak
+
+# OS metadata and editor temporary files.
 .DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Keep only the two published specimens in version control.
+/preview/*.png
+!/preview/text-small-size.png
+!/preview/text-weights.png
+/preview/*.jpg
+/preview/*.jpeg
+/preview/*.webp

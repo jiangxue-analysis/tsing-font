@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /preview/
+Disallow: /original/
+Disallow: /tools/
+
+Sitemap: https://font.jiangxue.org/sitemap.xml

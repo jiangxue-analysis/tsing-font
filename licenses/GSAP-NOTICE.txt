@@ -1,0 +1,7 @@
+GSAP and ScrollTrigger 3.15.0
+Copyright 2026, GreenSock. All rights reserved.
+Subject to the terms at https://gsap.com/standard-license.
+Author: Jack Doyle, jack@greensock.com
+
+These website animation libraries are separate from the OFL-licensed fonts.
+Original license notices are retained in each distributed JavaScript file.
