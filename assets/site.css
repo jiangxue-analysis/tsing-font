@@ -180,8 +180,35 @@ html[data-screen]:not([data-screen="top"]) .machine-edge { --edge-ink: var(--cut
 .theme-mark { flex: none; }
 #motion-toggle::before { content: ''; width: 5px; height: 5px; background: var(--subtle); }
 #motion-toggle[aria-pressed="true"]::before { background: var(--accent); }
-.level-meter { display: block; height: 6px; margin-top: 5px; background: repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 5px); border-bottom: 1px solid var(--line); }
-.level-meter::before { content: ''; display: block; width: 28%; height: 100%; background: repeating-linear-gradient(90deg,var(--accent) 0 1px,transparent 1px 5px); }
+.music-player { margin-block-start: 5px; font: 500 clamp(9px,.7vw,11px)/1.3 var(--ui); }
+.music-readout { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+#music-toggle {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 32px; padding: 0 5px 0 0;
+  border: 0; background: none; color: var(--ink); font: inherit; letter-spacing: .06em;
+}
+#music-toggle:is(:hover, :focus-visible), .music-player[data-state="playing"] #music-toggle { color: var(--accent); }
+.music-icon { width: 8px; height: 10px; background: var(--accent); clip-path: polygon(0 0,100% 50%,0 100%); }
+.music-player:is([data-state="playing"], [data-state="loading"]) .music-icon { background: none; border-inline: 2px solid var(--accent); clip-path: none; }
+#music-time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.music-timeline { position: relative; height: 24px; color: var(--line); }
+.music-timeline::before, .music-timeline::after {
+  content: ''; position: absolute; inset: 5px 0 auto; height: 9px; border-bottom: 1px solid currentColor;
+  background: repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 25px) left bottom / 100% 9px,
+              repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 5px) left bottom / 100% 5px;
+  background-repeat: no-repeat; pointer-events: none;
+}
+.music-timeline::after { color: var(--accent); clip-path: inset(0 calc(100% - var(--music-progress, 0%)) 0 0); }
+#music-seek { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; accent-color: var(--accent); cursor: pointer; }
+#music-seek:disabled { cursor: default; }
+#music-seek::-webkit-slider-thumb { appearance: none; width: 3px; height: 13px; background: var(--accent); }
+#music-seek::-moz-range-thumb { width: 3px; height: 13px; border: 0; border-radius: 0; background: var(--accent); }
+#music-dialog { width: min(344px,calc(100% - 20px)); padding: 16px; border: 1px solid var(--subtle); color: var(--ink); background: var(--paper); }
+#music-dialog::backdrop { background: rgb(5 10 24 / .63); }
+#music-dialog .scheme-head { margin-bottom: 10px; }
+#music-title { margin: 0; font: 500 14px/1.3 var(--ui); }
+#music-close { min-width: 36px; min-height: 36px; border: 1px solid var(--line); font: inherit; color: var(--ink); background: none; }
+#music-embed { display: block; width: min(298px,100%); height: 52px; border: 0; margin-inline: auto; }
+#music-dialog a { display: inline-block; margin-top: 12px; color: var(--accent); font: 500 10px/1.5 var(--ui); }
 .module-label { display: flex; align-items: center; justify-content: space-between; gap: 7px; color: var(--muted); font: 500 clamp(10px,.75vw,12px)/1.4 var(--ui); letter-spacing: .045em; }
 .module-label b { font-weight: 400; color: var(--accent); }
 .rail-nav { display: grid; margin-top: clamp(9px,1.6svh,17px); border-bottom: 1px solid var(--line); }
@@ -336,7 +363,8 @@ html[data-boot="pending"] .boot-screen[hidden] { display: grid !important; }
   .js[data-menu="open"] .rail-tools { display: block; order: 3; border-top: 1px solid var(--line); padding-block: 3px; }
   .tool-row { justify-content: start; gap: 22px; }
   .tool-row button { min-height: 40px; }
-  .level-meter { display: none; }
+  #music-toggle { min-height: 44px; }
+  .music-timeline { height: 30px; }
   .rail-nav { margin: 0; border-bottom: 0; }
   .rail-nav a { min-height: 44px; grid-template-columns: 30px 1fr 20px; gap: 15px; font-size: 15px; }
   .screen-deck { padding-top: 18px; }

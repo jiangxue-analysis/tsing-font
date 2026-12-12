@@ -24,6 +24,7 @@
     --accent-ink: #252525; --plot-primary: #f3f3f3; --plot-secondary: #b9b9b9;
   }
   :root[data-scheme] { --purple: var(--plot-secondary); }
+  :root[data-theme="dark"] { color-scheme: dark; }
 }
 
 #scheme-dialog {
@@ -56,6 +57,12 @@
   padding: 0 0 13px; border: 1px solid var(--subtle); background: var(--paper); text-align: left; color: var(--ink);
 }
 .scheme-card:hover, .scheme-card[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ink); }
+.scheme-system {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 44px; padding: 10px 34px 10px 12px;
+  font: 500 12px/1.35 var(--ui);
+}
+#system-palette { color: var(--muted); font-size: 10px; }
 .scheme-card[aria-pressed="true"]::after {
   content: ''; position: absolute; right: 11px; bottom: 16px; width: 10px; height: 10px;
   background: var(--accent); clip-path: polygon(0 45%, 14% 30%, 40% 59%, 86% 0, 100% 15%, 42% 89%);

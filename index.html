@@ -17,6 +17,40 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico?v=6.3">
     <link rel="preload" href="fonts/woff2/TsingText-Regular.woff2?v=1.010-final" as="font" type="font/woff2" crossorigin>
     <script>
+      // Resolve the palette before the stylesheets paint, including on chapter links.
+      const tsingTheme = (() => {
+        const root = document.documentElement;
+        const systemDark = matchMedia('(prefers-color-scheme: dark)');
+        const darkSchemes = ['signal', 'mono', 'vivid'];
+        const storageKey = 'tsing-drafting-schemes-v1';
+        let lastDark = 'signal';
+        let preference = 'system';
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey));
+          if (darkSchemes.includes(saved?.dark)) lastDark = saved.dark;
+          if (saved?.scheme === 'paper' || darkSchemes.includes(saved?.scheme)) preference = saved.scheme;
+        } catch { /* Use the system preference if storage is unavailable. */ }
+
+        function apply(choice) {
+          const scheme = choice === 'system' ? (systemDark.matches ? 'signal' : 'paper') : choice;
+          root.dataset.schemePreference = choice;
+          root.dataset.scheme = scheme;
+          root.dataset.theme = scheme === 'paper' ? 'light' : 'dark';
+        }
+
+        function select(choice) {
+          apply(choice);
+          if (darkSchemes.includes(choice)) lastDark = choice;
+          try { localStorage.setItem(storageKey, JSON.stringify({ scheme: choice, dark: lastDark })); } catch {}
+        }
+
+        apply(preference);
+        systemDark.addEventListener('change', () => {
+          if (root.dataset.schemePreference === 'system') apply('system');
+        });
+        return { select, systemDark, get lastDark() { return lastDark; } };
+      })();
+
       (() => {
         const root = document.documentElement;
         if (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
@@ -28,13 +62,13 @@
         }, 3500);
       })();
     </script>
-    <link rel="stylesheet" href="assets/site.css?v=6.18">
+    <link rel="stylesheet" href="assets/site.css?v=6.19">
     <link rel="stylesheet" href="assets/character-atlas.css?v=6.6">
     <link rel="stylesheet" href="assets/capital-measure.css?v=6.12">
     <link rel="stylesheet" href="assets/chapters.css?v=6.8">
-    <link rel="stylesheet" href="assets/schemes.css?v=6.4">
+    <link rel="stylesheet" href="assets/schemes.css?v=6.5">
     <script src="assets/character-atlas.js?v=6.12" defer></script>
-    <script src="assets/site.js?v=6.2" defer></script>
+    <script src="assets/site.js?v=6.5" defer></script>
     <script src="assets/vendor/gsap.min.js?v=3.15.0" defer></script>
     <script src="assets/glyph-coverage.js?v=6.5" defer></script>
     <script src="assets/capital-measure.js?v=6.9" defer></script>
@@ -88,7 +122,18 @@
             </button>
             <button type="button" id="motion-toggle" aria-pressed="true">Motion on</button>
           </div>
-          <span class="level-meter datum-rule" aria-hidden="true"></span>
+          <div class="music-player js-only" data-state="idle" role="group" aria-label="Background music by Pearfish">
+            <div class="music-readout">
+              <button id="music-toggle" type="button" aria-label="Play background music" title="未来拥有无限可能 — Pearfish">
+                <span class="music-icon" aria-hidden="true"></span><span id="music-label">PEARFISH</span>
+              </button>
+              <span id="music-time">0:00</span>
+            </div>
+            <div class="music-timeline datum-rule">
+              <input id="music-seek" type="range" min="0" max="0" value="0" step="1" disabled aria-label="Seek background music">
+            </div>
+            <span class="sr-only" role="status" id="music-status"></span>
+          </div>
         </div>
         <div class="menu-module hud-part" id="main-nav">
           <h2 class="module-label">Specimen index</h2>
@@ -261,11 +306,18 @@ body {
     <dialog id="scheme-dialog" aria-labelledby="scheme-title">
       <div class="scheme-head"><h2 id="scheme-title">THEME</h2><button id="scheme-close" type="button" aria-label="Close theme selector">×</button></div>
       <div class="scheme-grid">
+        <button class="scheme-card scheme-system" type="button" data-scheme-choice="system" aria-pressed="true"><span>System</span><span id="system-palette"></span></button>
         <button class="scheme-card" type="button" data-scheme-choice="signal" aria-pressed="false"><span class="scheme-preview" aria-hidden="true"></span><span class="scheme-name">Ink</span></button>
         <button class="scheme-card" type="button" data-scheme-choice="mono" aria-pressed="false"><span class="scheme-preview" aria-hidden="true"></span><span class="scheme-name">Graphite</span></button>
         <button class="scheme-card" type="button" data-scheme-choice="vivid" aria-pressed="false"><span class="scheme-preview" aria-hidden="true"></span><span class="scheme-name">Blueprint</span></button>
-        <button class="scheme-card" type="button" data-scheme-choice="paper" aria-pressed="true"><span class="scheme-preview" aria-hidden="true"></span><span class="scheme-name">Paper</span></button>
+        <button class="scheme-card" type="button" data-scheme-choice="paper" aria-pressed="false"><span class="scheme-preview" aria-hidden="true"></span><span class="scheme-name">Paper</span></button>
       </div>
+    </dialog>
+    <audio id="soundtrack" loop preload="none" src="https://music.163.com/song/media/outer/url?id=1382535015.mp3"></audio>
+    <dialog id="music-dialog" aria-labelledby="music-title">
+      <div class="scheme-head"><h2 id="music-title">PEARFISH</h2><button id="music-close" type="button" aria-label="Close music player">×</button></div>
+      <iframe id="music-embed" title="未来拥有无限可能 — Pearfish · NetEase Music" width="298" height="52" data-src="https://music.163.com/outchain/player?type=2&amp;id=1382535015&amp;auto=1&amp;height=32" allow="autoplay"></iframe>
+      <a href="https://music.163.com/song?id=1382535015" target="_blank" rel="noopener noreferrer">Open in NetEase ↗</a>
     </dialog>
     <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
   </body>

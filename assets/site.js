@@ -22,7 +22,108 @@
   const codeLabel = (character) =>
     `U+${character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`;
 
+  function initializeSoundtrack() {
+    const audio = document.getElementById('soundtrack');
+    const player = document.querySelector('.music-player');
+    const toggle = document.getElementById('music-toggle');
+    const label = document.getElementById('music-label');
+    const slider = document.getElementById('music-seek');
+    const time = document.getElementById('music-time');
+    const status = document.getElementById('music-status');
+    const dialog = document.getElementById('music-dialog');
+    const embed = document.getElementById('music-embed');
+    const autoplayInputs = new AbortController();
+    const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+    function updateTime() {
+      const duration = audio.duration;
+      const position = audio.currentTime;
+      const ready = Number.isFinite(duration) && duration > 0 && !audio.error;
+      slider.disabled = !ready;
+      slider.max = ready ? String(Math.ceil(duration)) : '0';
+      slider.value = String(Math.floor(position));
+      time.textContent = clock(position);
+      slider.setAttribute('aria-valuetext', ready ? `${clock(position)} / ${clock(duration)}` : '0:00');
+      player.style.setProperty('--music-progress', ready ? `${100 * position / duration}%` : '0%');
+    }
+
+    function setState(state) {
+      player.dataset.state = state;
+      const active = state === 'playing' || state === 'loading';
+      label.textContent = state === 'error' ? 'NETEASE ↗' : state === 'loading' ? 'LOADING' : 'PEARFISH';
+      toggle.setAttribute('aria-label', state === 'error' ? 'Open NetEase music player' :
+        active ? 'Pause background music' : 'Play background music');
+      status.textContent = state === 'error' ? 'Audio unavailable. Open the NetEase player to listen.' : '';
+    }
+
+    function play() {
+      audio.play().catch(error => {
+        if (error.name === 'NotAllowedError') {
+          if (audio.paused && !autoplayInputs.signal.aborted) {
+            label.textContent = 'PLAY MUSIC';
+            status.textContent = 'Click anywhere or press a key to start background music.';
+          }
+          return;
+        }
+        if (error.name === 'AbortError') return;
+        autoplayInputs.abort();
+        setState('error');
+      });
+    }
+
+    function tryAutoplay(event) {
+      if (!event.isTrusted || !audio.paused || audio.error) return;
+      // The music button handles its own click and keyboard activation.
+      if (toggle.contains(event.target) &&
+          (event.type === 'click' || event.key === 'Enter' || event.key === ' ')) return;
+      play();
+    }
+
+    const inputOptions = { capture: true, passive: true, signal: autoplayInputs.signal };
+    document.addEventListener('pointermove', tryAutoplay, { ...inputOptions, once: true });
+    document.addEventListener('click', tryAutoplay, inputOptions);
+    document.addEventListener('keydown', tryAutoplay, inputOptions);
+    audio.addEventListener('play', () => setState('loading'));
+    audio.addEventListener('waiting', () => { if (!audio.paused) setState('loading'); });
+    audio.addEventListener('playing', () => {
+      autoplayInputs.abort();
+      setState('playing');
+    });
+    audio.addEventListener('pause', () => { if (!audio.error) setState('paused'); });
+    audio.addEventListener('error', () => { autoplayInputs.abort(); updateTime(); setState('error'); });
+    for (const event of ['loadedmetadata', 'durationchange', 'timeupdate']) audio.addEventListener(event, updateTime);
+    slider.addEventListener('input', () => {
+      if (!slider.disabled) {
+        audio.currentTime = Math.min(Number(slider.value), audio.duration);
+        updateTime();
+      }
+    });
+
+    toggle.addEventListener('click', () => {
+      if (player.dataset.state === 'error') {
+        if (typeof dialog.showModal !== 'function') {
+          dialog.querySelector('a').click();
+          return;
+        }
+        embed.src = embed.dataset.src;
+        dialog.showModal();
+      } else if (audio.paused) {
+        play();
+      } else {
+        autoplayInputs.abort();
+        audio.pause();
+      }
+    });
+    document.getElementById('music-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      embed.removeAttribute('src');
+      toggle.focus({ preventScroll: true });
+    });
+    play();
+  }
+
   function initialize() {
+    initializeSoundtrack();
     window.TsingCharacterAtlas?.mount(CODEPOINTS);
     const root = document.documentElement;
     const byId = (id) => document.getElementById(id);
@@ -164,24 +265,13 @@
     }
 
     const schemeChoices = [...document.querySelectorAll('[data-scheme-choice]')];
-    const schemeNames = ['signal', 'mono', 'vivid', 'paper'];
-    const schemeStorageKey = 'tsing-drafting-schemes-v1';
     const schemeDialog = byId('scheme-dialog');
     const schemeOpen = byId('scheme-open');
-    let lastDarkScheme = 'signal';
-    let storedScheme = 'paper';
-    try {
-      const saved = JSON.parse(localStorage.getItem(schemeStorageKey));
-      if (schemeNames.includes(saved?.scheme)) storedScheme = saved.scheme;
-      if (schemeNames.includes(saved?.dark) && saved.dark !== 'paper') lastDarkScheme = saved.dark;
-    } catch { /* Browsers can disable local storage. */ }
+    const systemPalette = byId('system-palette');
 
-    function setScheme(name, persist = true) {
-      const scheme = schemeNames.includes(name) ? name : 'paper';
-      const dark = scheme !== 'paper';
-      if (dark) lastDarkScheme = scheme;
-      root.dataset.scheme = scheme;
-      root.dataset.theme = dark ? 'dark' : 'light';
+    function updateThemeControls() {
+      const dark = root.dataset.theme === 'dark';
+      if (systemPalette) systemPalette.textContent = tsingTheme.systemDark.matches ? 'Ink' : 'Paper';
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue('--paper').trim();
       if (themeToggle) {
@@ -190,13 +280,13 @@
         themeToggle.textContent = dark ? 'Light' : 'Dark';
       }
       for (const choice of schemeChoices) {
-        choice.setAttribute('aria-pressed', String(choice.dataset.schemeChoice === scheme));
+        choice.setAttribute('aria-pressed', String(choice.dataset.schemeChoice === root.dataset.schemePreference));
       }
-      if (persist) {
-        try {
-          localStorage.setItem(schemeStorageKey, JSON.stringify({ scheme, dark: lastDarkScheme }));
-        } catch { /* Optional preference. */ }
-      }
+    }
+
+    function setScheme(choice) {
+      tsingTheme.select(choice);
+      updateThemeControls();
     }
 
     if (input) input.addEventListener('input', renderSample);
@@ -211,7 +301,8 @@
     applyControl(controls[1], DEFAULT_TRACKING);
     applyControl(controls[2], DEFAULT_LEADING);
     window.addEventListener('resize', updateResponsiveSize, { passive: true });
-    setScheme(storedScheme, false);
+    updateThemeControls();
+    tsingTheme.systemDark.addEventListener('change', updateThemeControls);
 
     if (schemeDialog && schemeOpen && typeof schemeDialog.showModal === 'function') {
       schemeOpen.addEventListener('click', () => {
@@ -245,7 +336,7 @@
     }
 
     if (themeToggle) {
-      themeToggle.addEventListener('click', () => setScheme(root.dataset.theme === 'dark' ? 'paper' : lastDarkScheme));
+      themeToggle.addEventListener('click', () => setScheme(root.dataset.theme === 'dark' ? 'paper' : tsingTheme.lastDark));
     }
 
     for (const button of document.querySelectorAll('[data-sample]')) {
@@ -264,7 +355,7 @@
         applyControl(controls[0], defaultSize());
         applyControl(controls[1], DEFAULT_TRACKING);
         applyControl(controls[2], DEFAULT_LEADING);
-        setScheme('paper');
+        setScheme('system');
         selectedTextWeight = DEFAULT_WEIGHT;
         if (weightControl) weightControl.value = String(DEFAULT_WEIGHT);
         applyFontSelection();
