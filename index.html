@@ -1,80 +1,219 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="light" data-scheme="paper">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f4ef">
+    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Tsing is a wide geometric typeface for English. Try seven weights, explore the letters, and download the font family.">
     <meta name="author" content="Jiangxue Academy / Iepn">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="Tsing — Wide by design">
+    <meta property="og:title" content="TSING TEXT — INTERACTIVE TYPE SPECIMEN">
     <meta property="og:description" content="Wide letters, sharp corners, room for your words. Try Tsing in seven weights.">
     <meta property="og:url" content="https://font.jiangxue.org/">
-    <title>Tsing — Wide by design</title>
+    <title>TSING TEXT — INTERACTIVE TYPE SPECIMEN</title>
     <link rel="canonical" href="https://font.jiangxue.org/">
-    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico?v=6.3">
     <link rel="preload" href="fonts/woff2/TsingText-Regular.woff2?v=1.010-final" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/site.css?v=1.010-final">
-    <script src="assets/site.js?v=1.010-final" defer></script>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        if (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try { if (localStorage.getItem('tsing-motion') === 'off') return; } catch {}
+        root.dataset.boot = 'pending';
+        window.__tsingBootWatchdog = setTimeout(() => {
+          if (root.dataset.boot === 'pending') root.dataset.boot = 'done';
+        }, 3500);
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/site.css?v=6.18">
+    <link rel="stylesheet" href="assets/character-atlas.css?v=6.6">
+    <link rel="stylesheet" href="assets/capital-measure.css?v=6.12">
+    <link rel="stylesheet" href="assets/chapters.css?v=6.8">
+    <link rel="stylesheet" href="assets/schemes.css?v=6.4">
+    <script src="assets/character-atlas.js?v=6.12" defer></script>
+    <script src="assets/site.js?v=6.2" defer></script>
     <script src="assets/vendor/gsap.min.js?v=3.15.0" defer></script>
-    <script src="assets/vendor/ScrollTrigger.min.js?v=3.15.0" defer></script>
-    <script src="assets/motion.js?v=1.1" defer></script>
+    <script src="assets/glyph-coverage.js?v=6.5" defer></script>
+    <script src="assets/capital-measure.js?v=6.9" defer></script>
+    <script src="assets/glyph-plate.js?v=6.18" defer></script>
+    <script src="assets/telemetry.js?v=6.1" defer></script>
+    <script src="assets/motion.js?v=6.15" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="brand" href="#top" aria-label="Tsing home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-type">TSING</span></a>
-        <nav class="main-nav" aria-label="Main navigation"><a href="#try">Try it</a><a href="#characters">Glyphs</a><a class="nav-download" href="#download">Download <span aria-hidden="true">↗</span></a></nav>
+    <div class="boot-screen" hidden>
+      <div class="boot-curtain left"></div><div class="boot-curtain right"></div>
+      <div class="boot-content">
+        <img class="type-mark" src="img/logo.svg?v=6.3" alt="" width="352" height="464"><span class="boot-name">TSING TEXT</span>
+        <div class="boot-meter" role="progressbar" aria-label="Opening the type specimen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="boot-bar"></span></div>
+        <div class="boot-caption mono"><span>LOADING SPECIMEN</span><span><span id="boot-value">000</span>%</span></div>
       </div>
-    </header>
-    <main id="main">
-      <section class="hero shell" id="top" aria-labelledby="hero-title">
-        <div class="hero-topline mono"><span><i class="status-square" aria-hidden="true"></i> A GEOMETRIC DISPLAY TYPEFACE</span><span>TEXT / V.1.010</span></div>
-        <div class="hero-frame"><h1 class="hero-word font-display" id="hero-title">TSING</h1><span class="hero-scan" aria-hidden="true"></span></div>
-        <div class="hero-coordinate mono"><span>01 — TSING</span><span>ENGLISH / TYPE</span></div>
-        <div class="hero-bottom">
-          <div><p class="eyebrow">WIDE BY DESIGN</p><h2 class="font-display hero-statement"><span>Room for</span><span>your words.</span></h2></div>
-          <div class="hero-intro"><p>Wide letters, sharp corners and a little extra space. Tsing brings a geometric rhythm to the words you put on screen.</p><p class="muted">For a title, a label, or the next thing you make.</p><div class="hero-actions"><a class="button button-primary" href="fonts/TsingText-family.ttc?v=1.010-final" download="TsingText-family.ttc">Get all weights / TTC <span aria-hidden="true">↓</span></a><a class="text-link" href="#try">Try it <span aria-hidden="true">↗</span></a></div></div>
-        </div>
-        <dl class="type-facts"><div><dt>Style</dt><dd>Wide / Geometric</dd></div><div><dt>Family</dt><dd>Seven weights</dd></div><div><dt>Characters</dt><dd>English / Numbers / Symbols</dd></div><div><dt>License</dt><dd><a href="licenses/TsingText-OFL.txt">SIL OFL 1.1 <span aria-hidden="true">↗</span></a></dd></div></dl>
-      </section>
-      <section class="section shell" id="try" aria-labelledby="try-title">
-        <div class="section-heading"><div class="section-index mono">01 / LIVE TYPE</div><div><div class="heading-title-line"><h2 id="try-title">Make it yours.</h2><button class="motion-replay js-only" id="replay-motion" type="button" hidden>Replay motion</button></div><p>Try a few words. Change the size, spacing and weight.</p></div></div>
-        <div class="try-panel">
-          <div class="font-choices js-only">
-            <div class="select-control"><label for="font-weight">Weight</label><select id="font-weight" aria-describedby="weight-help"><option value="200">200 / ExtraLight</option><option value="300">300 / Light</option><option value="400" selected>400 / Regular</option><option value="500">500 / Medium</option><option value="700">700 / Bold</option><option value="800">800 / ExtraBold</option><option value="900">900 / Black</option></select></div>
-            <div class="current-font-downloads"><span id="weight-help">Seven real weights</span><div><a id="sample-download-ttf" href="fonts/ttf/TsingText-Regular.ttf?v=1.010-final" download="TsingText-Regular.ttf">Get this TTF</a><a id="sample-download-woff" href="fonts/woff/TsingText-Regular.woff?v=1.010-final" download="TsingText-Regular.woff">WOFF</a><a id="sample-download-woff2" href="fonts/woff2/TsingText-Regular.woff2?v=1.010-final" download="TsingText-Regular.woff2">WOFF2</a></div></div>
+      <button type="button" id="skip-intro">Skip intro ↗</button>
+    </div>
+    <div class="station">
+      <svg class="machine-edge edge-left" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="edge-halves">
+            <path d="M10 300 28 1" pathLength="100"/>
+            <path d="M10 300 28 599" pathLength="100"/>
+          </g>
+          <g id="edge-rail">
+            <path class="edge-outline" d="M28 1 10 300 28 599" vector-effect="non-scaling-stroke"/>
+            <path class="edge-guide" d="M31 1 15 300l16 299M39 1h-6v137m0 324v137h6" vector-effect="non-scaling-stroke"/>
+            <path class="edge-index" d="M33 1v12" vector-effect="non-scaling-stroke"/>
+          </g>
+        </defs>
+        <use href="#edge-rail"/>
+        <use class="edge-redraw draw-a" href="#edge-halves"/><use class="edge-redraw draw-b" href="#edge-halves"/>
+      </svg>
+      <svg class="machine-edge edge-right" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <use href="#edge-rail"/>
+        <use class="edge-redraw draw-a" href="#edge-halves"/><use class="edge-redraw draw-b" href="#edge-halves"/>
+      </svg>
+      <aside class="site-rail" aria-label="Tsing specimen navigation">
+        <header class="rail-head hud-part">
+          <a class="brand" href="#top" aria-label="Tsing, overview"><img class="type-mark" src="img/logo.svg?v=6.3" alt="" width="352" height="464"><span class="brand-signature">JIANGXUE<br>TYPE LAB</span></a>
+          <button class="js-only menu-toggle" id="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false"><span class="menu-open-label">Menu</span><span class="menu-close-label">Close</span><i aria-hidden="true"></i></button>
+        </header>
+        <div class="rail-tools hud-part">
+          <div class="tool-row js-only">
+            <button class="scheme-open" type="button" id="scheme-open" aria-haspopup="dialog" aria-controls="scheme-dialog">
+              <svg class="theme-mark" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                <polygon points="10,1.5 17.4,5.75 17.4,14.25 10,18.5 2.6,14.25 2.6,5.75"/>
+              </svg>
+              THEME
+            </button>
+            <button type="button" id="motion-toggle" aria-pressed="true">Motion on</button>
           </div>
-          <div class="try-controls js-only">
-            <div class="range-control"><label for="font-size">Size <output id="font-size-value" for="font-size">72 px</output></label><input id="font-size" type="range" min="12" max="160" step="1" value="72"></div>
-            <div class="range-control"><label for="letter-spacing">Spacing <output id="letter-spacing-value" for="letter-spacing">0 em</output></label><input id="letter-spacing" type="range" min="-0.04" max="0.16" step="0.005" value="0"></div>
-            <div class="range-control"><label for="line-height">Leading <output id="line-height-value" for="line-height">1.40</output></label><input id="line-height" type="range" min="1" max="2" step="0.05" value="1.4"></div>
-            <div class="try-actions"><button class="button button-small" id="theme-toggle" type="button" aria-pressed="false">Dark</button><button class="reset-button" id="reset-sample" type="button">Reset</button></div>
-          </div>
-          <div class="size-presets js-only" aria-label="Small size tests"><span>Small sizes</span><button type="button" data-size="12">12 px</button><button type="button" data-size="14">14 px</button><button type="button" data-size="16">16 px</button><button type="button" data-size="20">20 px</button><button type="button" data-size="24">24 px</button></div>
-          <div class="sample-stage"><p class="live-sample font-display" id="live-sample" aria-label="Live font preview">JIANGXUE</p><div class="stage-bottom mono"><span id="sample-face-label">TSING TEXT / REGULAR 400</span><div class="font-statuses"><span id="font-status" role="status" aria-live="polite">REGULAR / WOFF2</span></div></div></div>
-          <div class="sample-editor js-only"><div class="editor-field"><label for="sample-input">Your text <span id="sample-count">8 / 240</span></label><textarea id="sample-input" maxlength="240" spellcheck="false" autocapitalize="off" aria-describedby="sample-help input-notice">JIANGXUE</textarea></div><div class="sample-presets" aria-label="Sample phrases"><span class="small-label">Samples</span><div><button class="sample-preset-wide" type="button" data-sample="SECURITY TEAM IS COOL">Security team</button><button type="button" data-sample="minimum modern open design analysis">Lowercase</button><button type="button" data-sample="ABCDEFGHIJKLMNOPQRSTUVWXYZ">Capitals</button><button type="button" data-sample="Jiangxue / Open Studio">Mixed case</button><button type="button" data-sample="ao ec rn m gq Il1">Letter pairs</button><button type="button" data-sample="0123456789">Numbers</button><button type="button" data-sample="@ # &amp; + = %&#10;[ ] { } ( ) ! ?">Punctuation</button></div></div></div>
-          <div class="sample-note"><p id="sample-help">Regular keeps the original wide capitals. For smaller text, start with Medium at 16 px. Light weights work best at larger sizes. <span id="case-help">Text includes distinct a–z lowercase letters.</span></p><p id="input-notice" role="status" aria-live="polite"></p></div>
+          <span class="level-meter datum-rule" aria-hidden="true"></span>
         </div>
-        <p class="privacy-note js-only">Your text stays in this browser.</p>
-        <noscript><p class="noscript-note">The fonts and downloads work without JavaScript. Enable it for live controls and copying glyphs.</p></noscript>
-      </section>
-      <section class="section shell" id="characters" aria-labelledby="characters-title">
-        <div class="section-heading"><div class="section-index mono">02 / GLYPHS</div><div><h2 id="characters-title">Every angle.</h2><p>Uppercase, lowercase, numbers and punctuation. Take a closer look.</p></div></div>
-        <details class="character-sheet" open><summary><span>Letters, numbers &amp; symbols</span><span class="summary-hint js-only">Click to copy <span aria-hidden="true">↗</span></span></summary><div class="glyph-grid" id="glyph-grid" hidden aria-label="Supported glyphs. Click to copy."></div><div class="glyph-fallback font-display" id="glyph-fallback"><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789</p><p>! ? @ # $ % &amp; * ( ) + − = / : ; . ,</p><p>¥ © ÷ – — ‘ ’ “ ” … − ∞ ≈</p></div></details>
-        <div class="character-notes"><p id="letter-case-note">Text has distinct a–z lowercase outlines. Numbers 0–9 have equal widths.</p><p>Seven weights, one geometric structure. Medium adds definition at smaller sizes.</p></div>
-        <div class="coverage-note"><p id="coverage-status">Tsing Text 1.010 / English, numbers and punctuation</p><div class="coverage-links"><a href="docs/text-family.md">Family notes <span aria-hidden="true">↗</span></a><a href="preview/text-small-size.png">Small sizes <span aria-hidden="true">↗</span></a><a href="preview/text-weights.png">Seven weights <span aria-hidden="true">↗</span></a></div></div>
-      </section>
-      <section class="section shell usage-section" id="use" aria-labelledby="use-title">
-        <div class="section-heading"><div class="section-index mono">03 / USAGE</div><div><h2 id="use-title">Put it to work.</h2><p>A poster. A page. A project still waiting for a name.</p></div></div>
-        <div class="usage-grid"><div class="usage-copy">
-          <div class="usage-item"><span class="mono">01</span><div><h3>Desktop</h3><p>Install the TTC to get all seven weights in one file. Choose <strong>Tsing Text</strong> in your design app.</p></div></div>
-          <div class="usage-item"><span class="mono">02</span><div><h3>Web</h3><p>Use WOFF2 with WOFF as a fallback. Declare each weight you need; Regular and Medium are a good starting point.</p></div></div>
-          <div class="usage-item"><span class="mono">03</span><div><h3>Source</h3><p>The <a href="sources/display/Tsing.bf" download="Tsing.bf">Birdfont master</a> and build scripts are included in the project. See the <a href="docs/text-family.md">family notes</a> and <a href="licenses/TsingText-OFL.txt">license</a> for details.</p></div></div>
-        </div><div class="code-panel"><div class="code-heading"><span class="mono">CSS / WEBFONT</span><button id="copy-css" class="copy-button js-only" type="button">Copy CSS <span aria-hidden="true">↗</span></button></div><pre><code id="css-snippet">@font-face {
+        <div class="menu-module hud-part" id="main-nav">
+          <h2 class="module-label">Specimen index</h2>
+          <nav class="rail-nav" aria-label="Main navigation">
+            <a href="#top" aria-current="page"><small>01</small><span>Home</span><i aria-hidden="true"></i></a>
+            <a href="#about"><small>02</small><span>Family</span><i aria-hidden="true"></i></a>
+            <a href="#try"><small>03</small><span>Tester</span><i aria-hidden="true"></i></a>
+            <a href="#characters"><small>04</small><span>Glyphs</span><i aria-hidden="true"></i></a>
+            <a href="#use"><small>05</small><span>Usage</span><i aria-hidden="true"></i></a>
+            <a href="#download"><small>06</small><span>Files</span><i aria-hidden="true"></i></a>
+          </nav>
+        </div>
+        <a class="repertoire hud-part" href="#characters">
+          <span class="module-label">Character atlas <b aria-hidden="true">↗</b></span>
+          <span class="character-atlas" data-character-atlas></span>
+          <span class="map-caption"><span>109 code points</span><span>4 blocks</span></span>
+        </a>
+      </aside>
+      <main class="screen-deck" id="main">
+        <section class="home-screen hero" id="top" data-screen aria-labelledby="hero-title">
+          <div class="hero-frame center-console">
+            <div class="center-top"><span class="plot-tag">Typeface specimen</span><span>V.1.010</span></div>
+            <div class="dial-stage">
+              <div class="hero-art">
+                <canvas id="plate-canvas" role="group" aria-label="Tsing polar glyph atlas" aria-describedby="atlas-help plate-label plate-index"></canvas>
+                <span class="contour-key"><span>Contours</span><i aria-hidden="true"></i>1<b aria-hidden="true"></b>2<em aria-hidden="true"></em>3+<span class="atlas-count">107 glyphs</span></span>
+                <span id="atlas-help" class="sr-only">Capitals play in sequence when motion is on. Move across the upper half of the page for A through M or the lower half for N through Z. Point directly at a chart to inspect its glyphs. When the pointer rests, the sequence resumes. Distance from the center shows ink area. The hatched band marks the middle half of the ink areas. Triangles have one contour, circles two, and hexagons three or more. Tap to select, use the arrow keys to browse, or press Escape to clear the preview.</span>
+                <span id="atlas-announcement" class="sr-only" role="status"></span>
+              </div>
+              <div class="dial-name">
+                <h1 id="hero-title" class="hero-word font-display">TSING<span class="sr-only"> TEXT</span></h1>
+                <p>Glyph atlas</p>
+              </div>
+            </div>
+            <div class="center-base">
+              <div class="signal-controls"><span class="module-label">Locate glyph</span><div class="plate-options js-only" role="group" aria-label="Locate a capital on the atlas"><button type="button" data-plate="A" aria-label="Inspect A" aria-pressed="true">A</button><button type="button" data-plate="G" aria-label="Inspect G" aria-pressed="false">G</button><button type="button" data-plate="S" aria-label="Inspect S" aria-pressed="false">S</button></div></div>
+              <div class="signal-readout"><span id="plate-label">A / U+0041</span><span id="plate-index">Ink area</span></div>
+            </div>
+          </div>
+          <aside class="right-console" aria-label="Type measurements and actions">
+            <figure class="size-study capital-measure hud-part">
+              <figcaption class="module-label"><span>Capital width</span><button type="button" class="measure-next" aria-label="Show next set of capitals" hidden>↻</button></figcaption>
+              <div class="measure-plot" aria-label="Capital advance widths"><span data-advance="0.25">I</span><span data-advance="1.20">A</span><span data-advance="1.38">W</span></div>
+              <div class="measure-key"><span>ADVANCE WIDTH</span><span class="measure-unit">EM</span></div>
+            </figure>
+            <div class="weight-proof hud-part">
+              <h2 class="module-label">Weight axis</h2>
+              <div class="weight-choices" role="group" aria-label="Preview one of seven weights on the central title">
+                <button type="button" data-hero-weight="200" aria-label="Preview ExtraLight 200" aria-pressed="false" style="--weight:200"><span class="weight-form" aria-hidden="true">A</span><small>200</small></button>
+                <button type="button" data-hero-weight="300" aria-label="Preview Light 300" aria-pressed="false" style="--weight:300"><span class="weight-form" aria-hidden="true">A</span><small>300</small></button>
+                <button type="button" data-hero-weight="400" aria-label="Preview Regular 400" aria-pressed="true" style="--weight:400"><span class="weight-form" aria-hidden="true">A</span><small>400</small></button>
+                <button type="button" data-hero-weight="500" aria-label="Preview Medium 500" aria-pressed="false" style="--weight:500"><span class="weight-form" aria-hidden="true">A</span><small>500</small></button>
+                <button type="button" data-hero-weight="700" aria-label="Preview Bold 700" aria-pressed="false" style="--weight:700"><span class="weight-form" aria-hidden="true">A</span><small>700</small></button>
+                <button type="button" data-hero-weight="800" aria-label="Preview ExtraBold 800" aria-pressed="false" style="--weight:800"><span class="weight-form" aria-hidden="true">A</span><small>800</small></button>
+                <button type="button" data-hero-weight="900" aria-label="Preview Black 900" aria-pressed="false" style="--weight:900"><span class="weight-form" aria-hidden="true">A</span><small>900</small></button>
+              </div>
+              <span class="weight-readout" id="hero-weight-label">Regular / 400</span>
+            </div>
+            <div class="family-actions hud-part">
+              <p>Wide capitals, square turns and open counters. Seven weights for desktop and web.</p>
+              <a class="action-blue" href="#try">Type tester <span aria-hidden="true">↗</span></a>
+              <a class="action-line" href="#download">Get the family <span aria-hidden="true">↓</span></a>
+            </div>
+          </aside>
+        </section>
+        <section id="about" data-screen class="chapter" aria-labelledby="about-title">
+          <div class="chapter-scroll about-scroll" tabindex="0" role="region" aria-label="About chapter content">
+            <div class="screen-heading"><span class="chapter-no" aria-hidden="true">02</span><div><h2 id="about-title">About</h2><p>Wide geometric type<br>Jiangxue Academy</p></div></div>
+            <div class="screen-body about-body">
+              <p>Tsing Text is a wide geometric typeface for English. Its capitals combine square turns, open counters and native spacing. The lowercase letters have their own outlines, and all ten numerals share the same advance width.</p>
+              <p>The family spans seven static weights, from ExtraLight to Black. Regular preserves the original wide capitals. Medium gives small labels a clearer outline at 16 px.</p>
+              <p>Version 1.010 covers 109 code points, including English letters, digits, punctuation and selected symbols. The family is released under the SIL Open Font License 1.1.</p>
+              <div class="about-specimen font-display" aria-label="Tsing Text sample">ABC DEF <span>0123</span></div>
+              <div class="about-charts">
+                <figure><h3>Glyph advance</h3><canvas data-chart="width" role="img" aria-label="Advance widths of 26 uppercase and 26 lowercase letters, grouped by 0.1 em"></canvas><figcaption>26 letters per case, grouped in 0.1 em steps.</figcaption></figure>
+                <figure><h3>Text sizes</h3><canvas data-chart="size" role="img" aria-label="Advance widths of 26 capitals at 16 and 24 pixels, grouped by 2 pixels"></canvas><figcaption>26 capitals at each size, grouped in 2 px steps.</figcaption></figure>
+              </div>
+              <div class="about-links"><a class="corner-button" href="#try">Type tester</a><a class="corner-button" href="#characters">Character set</a><a class="corner-button" href="#download">Font files</a></div>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" id="try" data-screen aria-labelledby="try-title">
+          <div class="chapter-scroll" tabindex="0" role="region" aria-labelledby="try-title">
+            <div class="screen-heading"><span class="chapter-no" aria-hidden="true">03</span><div><h2 id="try-title">Type tester</h2><p>Interactive specimen<br>Tsing Text / 1.010</p></div></div>
+            <div class="screen-body">
+              <div class="try-panel">
+                <div class="font-choices js-only">
+                  <div class="select-control"><label for="font-weight">Weight</label><select id="font-weight" aria-describedby="weight-help"><option value="200">200 / ExtraLight</option><option value="300">300 / Light</option><option value="400" selected>400 / Regular</option><option value="500">500 / Medium</option><option value="700">700 / Bold</option><option value="800">800 / ExtraBold</option><option value="900">900 / Black</option></select></div>
+                  <div class="current-font-downloads"><span id="weight-help">Seven real weights</span><div><a id="sample-download-ttf" href="fonts/ttf/TsingText-Regular.ttf?v=1.010-final" download="TsingText-Regular.ttf">Get this TTF</a><a id="sample-download-woff" href="fonts/woff/TsingText-Regular.woff?v=1.010-final" download="TsingText-Regular.woff">WOFF</a><a id="sample-download-woff2" href="fonts/woff2/TsingText-Regular.woff2?v=1.010-final" download="TsingText-Regular.woff2">WOFF2</a></div></div>
+                </div>
+                <div class="try-controls js-only">
+                  <div class="range-control"><label for="font-size">Size <output id="font-size-value" for="font-size">72 px</output></label><input id="font-size" type="range" min="12" max="160" step="1" value="72"></div>
+                  <div class="range-control"><label for="letter-spacing">Spacing <output id="letter-spacing-value" for="letter-spacing">0 em</output></label><input id="letter-spacing" type="range" min="-0.04" max="0.16" step="0.005" value="0"></div>
+                  <div class="range-control"><label for="line-height">Leading <output id="line-height-value" for="line-height">1.40</output></label><input id="line-height" type="range" min="1" max="2" step="0.05" value="1.4"></div>
+                  <div class="try-actions"><button class="button button-small" id="theme-toggle" type="button" aria-pressed="false">Dark</button><button class="reset-button" id="reset-sample" type="button">Reset</button></div>
+                </div>
+                <div class="size-presets js-only" aria-label="Small size tests"><span>Small sizes</span><button type="button" data-size="12">12 px</button><button type="button" data-size="14">14 px</button><button type="button" data-size="16">16 px</button><button type="button" data-size="20">20 px</button><button type="button" data-size="24">24 px</button></div>
+                <div class="sample-stage"><p class="live-sample font-display" id="live-sample" aria-label="Live font preview">JIANGXUE</p><div class="stage-bottom mono"><span id="sample-face-label">TSING TEXT / REGULAR 400</span><div class="font-statuses"><span id="font-status" role="status" aria-live="polite">REGULAR / WOFF2</span></div></div></div>
+                <div class="sample-editor js-only"><div class="editor-field"><label for="sample-input">Your text <span id="sample-count">8 / 240</span></label><textarea id="sample-input" maxlength="240" spellcheck="false" autocapitalize="off" aria-describedby="sample-help input-notice">JIANGXUE</textarea></div><div class="sample-presets" aria-label="Sample phrases"><span class="small-label">Samples</span><div><button class="sample-preset-wide" type="button" data-sample="SECURITY TEAM IS COOL">Security team</button><button type="button" data-sample="minimum modern open design analysis">Lowercase</button><button type="button" data-sample="ABCDEFGHIJKLMNOPQRSTUVWXYZ">Capitals</button><button type="button" data-sample="Jiangxue / Open Studio">Mixed case</button><button type="button" data-sample="ao ec rn m gq Il1">Letter pairs</button><button type="button" data-sample="0123456789">Numbers</button><button type="button" data-sample="@ # &amp; + = %&#10;[ ] { } ( ) ! ?">Punctuation</button></div></div></div>
+                <div class="sample-note"><p id="sample-help">Regular keeps the original wide capitals. For smaller text, start with Medium at 16 px. Light weights work best at larger sizes. <span id="case-help">Text includes distinct <span class="case-literal">a–z</span> lowercase letters.</span></p><p id="input-notice" role="status" aria-live="polite"></p></div>
+              </div>
+              <p class="privacy-note js-only">Your text stays in this browser.</p>
+              <noscript><p class="noscript-note">The fonts and downloads work without JavaScript. Enable it for live controls and copying glyphs.</p></noscript>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" id="characters" data-screen aria-labelledby="characters-title">
+          <div class="chapter-scroll" tabindex="0" role="region" aria-labelledby="characters-title">
+            <div class="screen-heading"><span class="chapter-no" aria-hidden="true">04</span><div><h2 id="characters-title">Glyphs</h2><p>Character repertoire<br>109 code points</p></div></div>
+            <div class="screen-body">
+              <details class="character-sheet" open><summary><span>Letters, numbers &amp; symbols</span><span class="summary-hint js-only">Click to copy <span aria-hidden="true">↗</span></span></summary><div class="glyph-grid" id="glyph-grid" hidden aria-label="Supported glyphs. Click to copy."></div><div class="glyph-fallback font-display" id="glyph-fallback"><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789</p><p>! ? @ # $ % &amp; * ( ) + − = / : ; . ,</p><p>¥ © ÷ – — ‘ ’ “ ” … − ∞ ≈</p></div></details>
+              <div class="character-notes"><p id="letter-case-note">Text has distinct <span class="case-literal">a–z</span> lowercase outlines. Numbers 0–9 have equal widths.</p><p>Seven weights, one geometric structure. Medium adds definition at smaller sizes.</p></div>
+              <div class="coverage-note"><p id="coverage-status">Tsing Text 1.010 / English, numbers and punctuation</p><div class="coverage-links"><a href="docs/text-family.md">Family notes <span aria-hidden="true">↗</span></a><a href="preview/text-small-size.png">Small sizes <span aria-hidden="true">↗</span></a><a href="preview/text-weights.png">Seven weights <span aria-hidden="true">↗</span></a></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" id="use" data-screen aria-labelledby="use-title">
+          <div class="chapter-scroll" tabindex="0" role="region" aria-labelledby="use-title">
+            <div class="screen-heading"><span class="chapter-no" aria-hidden="true">05</span><div><h2 id="use-title">Usage</h2><p>Installation & embedding<br>Desktop and web</p></div></div>
+            <div class="screen-body">
+              <div class="usage-grid"><div class="usage-copy">
+                <div class="usage-item"><span class="mono">01</span><div><h3>Desktop</h3><p>Install the TTC to get all seven weights in one file. Choose <strong>Tsing Text</strong> in your design app.</p></div></div>
+                <div class="usage-item"><span class="mono">02</span><div><h3>Web</h3><p>Use WOFF2 with WOFF as a fallback. Declare each weight you need; Regular and Medium are a good starting point.</p></div></div>
+                <div class="usage-item"><span class="mono">03</span><div><h3>Source</h3><p>The <a href="sources/display/Tsing.bf" download="Tsing.bf">Birdfont master</a> and build scripts are included in the project. See the <a href="docs/text-family.md">family notes</a> and <a href="licenses/TsingText-OFL.txt">license</a> for details.</p></div></div>
+              </div><div class="code-panel"><div class="code-heading"><span class="mono">CSS / WEBFONT</span><button id="copy-css" class="copy-button js-only" type="button">Copy CSS <span aria-hidden="true">↗</span></button></div><pre><code id="css-snippet">@font-face {
   font-family: "Tsing Text";
   src: url("./fonts/woff2/TsingText-Regular.woff2") format("woff2"),
        url("./fonts/woff/TsingText-Regular.woff") format("woff");
@@ -102,10 +241,32 @@ body {
   font-size: 16px;
   font-weight: 500;
 }</code></pre><p>Adjust the file paths to match your project.</p></div></div>
-      </section>
-      <section class="download-section" id="download" aria-labelledby="download-title"><div class="shell download-inner"><div class="download-intro"><p class="eyebrow mono">04 / DOWNLOAD</p><h2 id="download-title">Take it<br>from here.</h2><p>Tsing Text 1.010<br>Seven weights. English letters, numbers and punctuation.</p><a href="https://github.com/iepn/tsing-font" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div><div class="download-list"><h3>Full family <span class="mono">TSING TEXT / 1.010</span></h3><a href="fonts/TsingText-family.ttc?v=1.010-final" download="TsingText-family.ttc"><span><strong>Get all weights</strong><small>One file / Seven static weights / 151 KB</small></span><span class="download-meta">TTC <b aria-hidden="true">↓</b></span></a><a href="fonts/TsingText-family.zip?v=1.010-final" download="TsingText-family.zip"><span><strong>Complete bundle</strong><small>TTC + TTF + WOFF + WOFF2 / CSS &amp; license</small></span><span class="download-meta">ZIP <b aria-hidden="true">↓</b></span></a><details class="weight-downloads"><summary>Individual weights <span>200–900</span></summary><div><a href="fonts/ttf/TsingText-ExtraLight.ttf?v=1.010-final" download="TsingText-ExtraLight.ttf"><span>ExtraLight</span><span>200 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Light.ttf?v=1.010-final" download="TsingText-Light.ttf"><span>Light</span><span>300 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Regular.ttf?v=1.010-final" download="TsingText-Regular.ttf"><span>Regular</span><span>400 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Medium.ttf?v=1.010-final" download="TsingText-Medium.ttf"><span>Medium</span><span>500 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Bold.ttf?v=1.010-final" download="TsingText-Bold.ttf"><span>Bold</span><span>700 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-ExtraBold.ttf?v=1.010-final" download="TsingText-ExtraBold.ttf"><span>ExtraBold</span><span>800 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Black.ttf?v=1.010-final" download="TsingText-Black.ttf"><span>Black</span><span>900 / TTF <b aria-hidden="true">↓</b></span></a></div></details></div></div></section>
-    </main>
-    <footer class="site-footer shell"><p>© 2024–2026 Jiangxue.org &amp; Iepn</p><div><a href="licenses/TsingText-OFL.txt">License</a><a href="https://github.com/iepn/tsing-font" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#top">Back to top ↑</a></div></footer>
+            </div>
+          </div>
+        </section>
+        <section class="chapter download-section" id="download" data-screen aria-labelledby="download-title">
+          <div class="chapter-scroll" tabindex="0" role="region" aria-labelledby="download-title">
+            <div class="screen-heading"><span class="chapter-no" aria-hidden="true">06</span><div><h2 id="download-title">Font files</h2><p>Tsing Text 1.010<br>Seven weights / SIL OFL 1.1</p></div></div>
+            <div class="screen-body"><div class="download-list"><h3>Full family <span class="mono">TSING TEXT / 1.010</span></h3><a class="button-primary" href="fonts/TsingText-family.ttc?v=1.010-final" download="TsingText-family.ttc"><span><strong>Get all weights</strong><small>One file / Seven static weights / 151 KB</small></span><span class="download-meta">TTC <b aria-hidden="true">↓</b></span></a><a href="fonts/TsingText-family.zip?v=1.010-final" download="TsingText-family.zip"><span><strong>Complete bundle</strong><small>TTC + TTF + WOFF + WOFF2 / CSS &amp; license</small></span><span class="download-meta">ZIP <b aria-hidden="true">↓</b></span></a><details class="weight-downloads"><summary>Individual weights <span>200–900</span></summary><div><a href="fonts/ttf/TsingText-ExtraLight.ttf?v=1.010-final" download="TsingText-ExtraLight.ttf"><span>ExtraLight</span><span>200 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Light.ttf?v=1.010-final" download="TsingText-Light.ttf"><span>Light</span><span>300 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Regular.ttf?v=1.010-final" download="TsingText-Regular.ttf"><span>Regular</span><span>400 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Medium.ttf?v=1.010-final" download="TsingText-Medium.ttf"><span>Medium</span><span>500 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Bold.ttf?v=1.010-final" download="TsingText-Bold.ttf"><span>Bold</span><span>700 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-ExtraBold.ttf?v=1.010-final" download="TsingText-ExtraBold.ttf"><span>ExtraBold</span><span>800 / TTF <b aria-hidden="true">↓</b></span></a><a href="fonts/ttf/TsingText-Black.ttf?v=1.010-final" download="TsingText-Black.ttf"><span>Black</span><span>900 / TTF <b aria-hidden="true">↓</b></span></a></div></details></div></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <span>© Jiangxue Academy / Iepn</span>
+      <div class="footer-links"><button type="button" id="replay-intro" class="js-only" hidden>Replay intro</button><a href="licenses/TsingText-OFL.txt">OFL 1.1</a><a href="https://github.com/iepn/tsing-font" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </footer>
+    <dialog id="scheme-dialog" aria-labelledby="scheme-title">
+      <div class="scheme-head"><h2 id="scheme-title">THEME</h2><button id="scheme-close" type="button" aria-label="Close theme selector">×</button></div>
+      <div class="scheme-grid">
+        <button class="scheme-card" type="button" data-scheme-choice="signal" aria-pressed="false"><span class="scheme-preview" aria-hidden="true"></span><span class="scheme-name">Ink</span></button>
+        <button class="scheme-card" type="button" data-scheme-choice="mono" aria-pressed="false"><span class="scheme-preview" aria-hidden="true"></span><span class="scheme-name">Graphite</span></button>
+        <button class="scheme-card" type="button" data-scheme-choice="vivid" aria-pressed="false"><span class="scheme-preview" aria-hidden="true"></span><span class="scheme-name">Blueprint</span></button>
+        <button class="scheme-card" type="button" data-scheme-choice="paper" aria-pressed="true"><span class="scheme-preview" aria-hidden="true"></span><span class="scheme-name">Paper</span></button>
+      </div>
+    </dialog>
     <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
   </body>
 </html>

@@ -85,7 +85,7 @@ Open `http://127.0.0.1:8765/`. The site itself needs no build step. To package e
 
 Editable Text sources live in `sources/text-latin/`; the original capital master is `sources/display/Tsing.bf`. Builds use these project sources. See the [build guide](docs/text-family.md) before editing sources. `.cache/` contains disposable build intermediates and local dependencies; it is excluded from Git.
 
-Deploy `index.html`, `assets/`, `fonts/`, `docs/english-coverage.json`, `docs/text-family.md`, `licenses/TsingText-OFL.txt`, `license`, `img/favicon.ico`, `robots.txt`, `sitemap.xml`, `sources/display/Tsing.bf` for the Source download, and the two current specimen PNGs with their relative paths intact. Development caches and the remaining source/build files are not required by the published page.
+Deploy `index.html`, `assets/`, `fonts/`, `docs/english-coverage.json`, `docs/text-family.md`, `licenses/TsingText-OFL.txt`, `license`, `img/logo.svg`, `img/favicon.ico`, `robots.txt`, `sitemap.xml`, `sources/display/Tsing.bf` for the Source download, and the two current specimen PNGs with their relative paths intact. Development caches and the remaining source/build files are not required by the published page.
 
 ## Contributing and license
 

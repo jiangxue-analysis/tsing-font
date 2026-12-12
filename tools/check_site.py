@@ -362,11 +362,9 @@ def check_css(document: Document, stylesheets: dict[Path, str], html_path: Path)
     sources = list(stylesheets.items()) + [(html_path, node.text()) for node in document.nodes("style")]
     require(bool(sources), "Page has no CSS")
     combined_css = "\n".join(css for _, css in sources)
-    # The hero, UI and live specimen all use the final seven-weight family.
-    require(re.search(r"--ui\s*:\s*['\"]Tsing Text['\"]\s*,", combined_css),
-            "Page UI text must prioritize the complete Text family")
-    require(re.search(r"--mono\s*:\s*(?:var\(--ui\)|['\"]Tsing Text['\"]\s*,)", combined_css),
-            "Page metadata must use the Text family or inherit its UI stack")
+    for role in ("ui", "mono"):
+        require(re.search(rf"""--{role}\s*:\s*(['"])Tsing Text\1\s*,""", combined_css),
+                f"The {role} stack must prioritize the Tsing Text family")
     require(re.search(r":root\s*\{[^}]*font-family\s*:\s*var\(--ui\)", combined_css, re.S),
             "Page copy must inherit the project UI font stack")
     require(re.search(r":root\s*\{[^}]*font-weight\s*:\s*400\b", combined_css, re.S),
@@ -473,7 +471,8 @@ def check_character_ui(document: Document, cmap: set[int], html_path: Path):
     script_names = [urlsplit(node.attrs["src"]).path for node in scripts]
     require("assets/cjk-coverage.js" not in script_names and "TSING_CJK_COVERAGE" not in javascript,
             "Remove obsolete Chinese coverage scripts")
-    motion_order = ["assets/site.js", "assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js", "assets/motion.js"]
+    motion_order = ["assets/site.js", "assets/vendor/gsap.min.js", "assets/glyph-coverage.js", "assets/glyph-plate.js",
+                    "assets/telemetry.js", "assets/motion.js"]
     require(all(name in script_names for name in motion_order), "Missing local GSAP animation dependency")
     positions = [script_names.index(name) for name in motion_order]
     require(positions == sorted(positions), "Load specimen controls and GSAP dependencies before motion.js")

@@ -23,6 +23,7 @@
     `U+${character.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`;
 
   function initialize() {
+    window.TsingCharacterAtlas?.mount(CODEPOINTS);
     const root = document.documentElement;
     const byId = (id) => document.getElementById(id);
     const input = byId('sample-input');
@@ -39,6 +40,36 @@
     const fontLoadTimers = new Set();
     let sampleSizeCustomized = false;
     let responsiveSizeFrame;
+
+    const menuToggle = byId('menu-toggle');
+    const navigation = byId('main-nav');
+    if (menuToggle && navigation) {
+      const mobile = matchMedia('(max-width: 760px)');
+      const atlas = document.querySelector('.repertoire');
+      const rail = document.querySelector('.site-rail');
+      const measurements = document.querySelector('.right-console');
+      function arrangeMenu() {
+        setMenu(false);
+        if (atlas && rail && measurements) (mobile.matches ? measurements : rail).append(atlas);
+      }
+      function setMenu(open) {
+        const restoreFocus = !open && mobile.matches && navigation.contains(document.activeElement);
+        root.dataset.menu = open ? 'open' : 'closed';
+        menuToggle.setAttribute('aria-expanded', String(open));
+        if (restoreFocus) menuToggle.focus({ preventScroll: true });
+      }
+      arrangeMenu();
+      menuToggle.addEventListener('click', () => setMenu(root.dataset.menu !== 'open'));
+      navigation.addEventListener('click', event => {
+        if (event.target.closest('a') && root.dataset.menu === 'open') setMenu(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && root.dataset.menu === 'open' && !document.querySelector('dialog[open]')) {
+          setMenu(false);
+        }
+      });
+      mobile.addEventListener('change', arrangeMenu);
+    }
 
     function notifyCopy(message) {
       if (!copyStatus) return;
@@ -132,12 +163,39 @@
       });
     }
 
-    function setTheme(dark) {
+    const schemeChoices = [...document.querySelectorAll('[data-scheme-choice]')];
+    const schemeNames = ['signal', 'mono', 'vivid', 'paper'];
+    const schemeStorageKey = 'tsing-drafting-schemes-v1';
+    const schemeDialog = byId('scheme-dialog');
+    const schemeOpen = byId('scheme-open');
+    let lastDarkScheme = 'signal';
+    let storedScheme = 'paper';
+    try {
+      const saved = JSON.parse(localStorage.getItem(schemeStorageKey));
+      if (schemeNames.includes(saved?.scheme)) storedScheme = saved.scheme;
+      if (schemeNames.includes(saved?.dark) && saved.dark !== 'paper') lastDarkScheme = saved.dark;
+    } catch { /* Browsers can disable local storage. */ }
+
+    function setScheme(name, persist = true) {
+      const scheme = schemeNames.includes(name) ? name : 'paper';
+      const dark = scheme !== 'paper';
+      if (dark) lastDarkScheme = scheme;
+      root.dataset.scheme = scheme;
       root.dataset.theme = dark ? 'dark' : 'light';
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue('--paper').trim();
       if (themeToggle) {
         themeToggle.setAttribute('aria-pressed', String(dark));
         themeToggle.setAttribute('aria-label', dark ? 'Switch to light background' : 'Switch to dark background');
         themeToggle.textContent = dark ? 'Light' : 'Dark';
+      }
+      for (const choice of schemeChoices) {
+        choice.setAttribute('aria-pressed', String(choice.dataset.schemeChoice === scheme));
+      }
+      if (persist) {
+        try {
+          localStorage.setItem(schemeStorageKey, JSON.stringify({ scheme, dark: lastDarkScheme }));
+        } catch { /* Optional preference. */ }
       }
     }
 
@@ -153,7 +211,31 @@
     applyControl(controls[1], DEFAULT_TRACKING);
     applyControl(controls[2], DEFAULT_LEADING);
     window.addEventListener('resize', updateResponsiveSize, { passive: true });
-    setTheme(root.dataset.theme === 'dark');
+    setScheme(storedScheme, false);
+
+    if (schemeDialog && schemeOpen && typeof schemeDialog.showModal === 'function') {
+      schemeOpen.addEventListener('click', () => {
+        schemeDialog.showModal();
+        schemeChoices.find(choice => choice.getAttribute('aria-pressed') === 'true')?.focus();
+      });
+      byId('scheme-close')?.addEventListener('click', () => schemeDialog.close());
+      schemeDialog.addEventListener('click', event => {
+        if (event.target !== schemeDialog) return;
+        const box = schemeDialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX >= box.right || event.clientY < box.top || event.clientY >= box.bottom) {
+          schemeDialog.close();
+        }
+      });
+      for (const choice of schemeChoices) {
+        choice.addEventListener('click', () => {
+          setScheme(choice.dataset.schemeChoice);
+          schemeDialog.close();
+        });
+      }
+      schemeDialog.addEventListener('close', () => schemeOpen.focus({ preventScroll: true }));
+    } else if (schemeOpen) {
+      schemeOpen.hidden = true;
+    }
 
     for (const button of document.querySelectorAll('[data-size]')) {
       button.addEventListener('click', () => {
@@ -163,7 +245,7 @@
     }
 
     if (themeToggle) {
-      themeToggle.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+      themeToggle.addEventListener('click', () => setScheme(root.dataset.theme === 'dark' ? 'paper' : lastDarkScheme));
     }
 
     for (const button of document.querySelectorAll('[data-sample]')) {
@@ -182,9 +264,9 @@
         applyControl(controls[0], defaultSize());
         applyControl(controls[1], DEFAULT_TRACKING);
         applyControl(controls[2], DEFAULT_LEADING);
-        setTheme(false);
+        setScheme('paper');
         selectedTextWeight = DEFAULT_WEIGHT;
-          if (weightControl) weightControl.value = String(DEFAULT_WEIGHT);
+        if (weightControl) weightControl.value = String(DEFAULT_WEIGHT);
         applyFontSelection();
         renderSample();
       });
@@ -242,7 +324,7 @@
         code.textContent = codeLabel(character);
         code.setAttribute('aria-hidden', 'true');
         button.append(form, code);
-        button.addEventListener('click', () => copyText(character, point === 0x20 ? null : form, label));
+        button.addEventListener('click', () => copyText(character, point === 0x20 ? null : form, code.textContent));
         fragment.appendChild(button);
       }
       grid.replaceChildren(fragment);

@@ -1,0 +1,137 @@
+.capital-measure {
+  container-type: inline-size;
+  min-width: 0;
+  --measure-glyph-col: clamp(29px, 15cqi, 48px);
+  --measure-value-col: clamp(36px, 18cqi, 53px);
+  --measure-gap: clamp(3px, 2.5cqi, 9px);
+  --measure-row: clamp(27px, 12cqi, 40px);
+  --measure-columns: var(--measure-glyph-col) minmax(0, 1fr) var(--measure-value-col);
+}
+
+.measure-next {
+  display: inline-flex; align-items: center; justify-content: flex-end;
+  gap: 7px; min-height: 32px; margin-block: -9px; padding: 3px 3px 3px 6px;
+  border: 0; background: transparent; color: var(--accent);
+  font: 500 9px/1.35 var(--ui);
+}
+.measure-next::after {
+  content: ''; width: 15px; height: 8px; background: currentColor;
+  clip-path: polygon(0 42%,76% 42%,56% 0,69% 0,100% 50%,69% 100%,56% 100%,76% 59%,0 59%);
+}
+.measure-next:hover::after, .measure-next:focus-visible::after { transform: translateX(2px); }
+
+.measure-plot {
+  position: relative; isolation: isolate;
+  display: grid; min-width: 0; margin-top: clamp(13px, 2svh, 22px);
+  --p0: 16.6667%; --p1: 80%; --p2: 92%;
+}
+.measure-row, .measure-plot > span {
+  display: grid; grid-template-columns: var(--measure-columns); column-gap: var(--measure-gap);
+  align-items: center; height: var(--measure-row); min-width: 0;
+  color: var(--ink); font: var(--measure-weight,400) clamp(17px,8.5cqi,30px)/1 var(--ui);
+}
+.measure-row {
+  position: relative; padding: 0; border: 0; background: transparent;
+  cursor: crosshair; text-align: left;
+}
+.measure-row[data-active] { color: var(--accent); }
+.measure-row:focus-visible { outline-offset: 2px; }
+
+/* Both diagonal guides connect the true endpoints of adjacent rows. */
+.measure-plot[data-lines]::before, .measure-plot[data-lines]::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: calc(var(--measure-glyph-col) + var(--measure-gap));
+  right: calc(var(--measure-value-col) + var(--measure-gap));
+  height: var(--measure-row); background: var(--accent); opacity: .48;
+  clip-path: polygon(calc(var(--from) - .65px) 0,calc(var(--from) + .65px) 0,
+    calc(var(--to) + .65px) 100%,calc(var(--to) - .65px) 100%);
+}
+.measure-plot::before { top: calc(var(--measure-row) * .5); --from: var(--p0); --to: var(--p1); }
+.measure-plot::after  { top: calc(var(--measure-row) * 1.5); --from: var(--p1); --to: var(--p2); }
+.measure-plot > :nth-child(1) { --position: var(--p0); }
+.measure-plot > :nth-child(2) { --position: var(--p1); }
+.measure-plot > :nth-child(3) { --position: var(--p2); }
+
+.measure-glyph { font: inherit; }
+.measure-track { position: relative; height: 100%; display: block; }
+.measure-track::before {
+  content: ''; position: absolute; inset: 0; opacity: .52; pointer-events: none;
+  background:
+    linear-gradient(var(--line),var(--line)) 0 center / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 100%) 0 center / 33.3333% 9px repeat-x,
+    linear-gradient(var(--line),var(--line)) right center / 1px 9px no-repeat;
+}
+.measure-strand {
+  position: absolute; top: calc(50% - .5px); left: 0; width: var(--position);
+  height: 1px; background: var(--muted);
+}
+.measure-row[data-active] .measure-strand { background: var(--accent); }
+.measure-marker {
+  position: absolute; left: var(--position); top: 50%;
+  width: 9px; height: 9px; color: var(--muted); transform: translate(-50%,-50%);
+}
+.measure-marker::before {
+  content: ''; position: absolute; inset: 0; background: currentColor;
+  clip-path: polygon(0 7%,100% 7%,50% 98%);
+}
+.measure-marker[data-contours="2"]::before {
+  clip-path: none; border-radius: 50%; background: var(--paper); border: 1.5px solid currentColor;
+}
+.measure-marker[data-contours="3"]::before {
+  clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+}
+.measure-marker[data-contours="3"]::after {
+  content: ''; position: absolute; inset: 1.2px; background: var(--paper);
+  clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+}
+.measure-row[data-active] .measure-marker { color: var(--accent); }
+.measure-row[data-active] .measure-strand::after {
+  content: ''; position: absolute; right: 0; top: 50%; width: 16px; height: 16px;
+  opacity: .7; transform: translate(50%,-50%); border: 1px solid var(--accent); border-radius: 50%;
+}
+.measure-reading, .measure-plot > span::after {
+  justify-self: end; color: var(--muted); font: 500 clamp(8px,3.45cqi,11px)/1.3 var(--ui);
+}
+.measure-row[data-active] .measure-reading { color: var(--accent); }
+
+.measure-key {
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--muted); font: 500 clamp(7px,3cqi,10px)/1.4 var(--ui);
+  margin-top: 5px; text-transform: uppercase;
+}
+.measure-key[data-scaled] { display: grid; grid-template-columns: var(--measure-columns); gap: var(--measure-gap); }
+.measure-scale {
+  grid-column: 2; display: flex; justify-content: space-between;
+  padding-top: 5px; border-top: 1px solid var(--line);
+}
+.measure-scale > span:first-child { transform: translateX(-1px); }
+.measure-scale > span:last-child { transform: translateX(20%); }
+.measure-unit { justify-self: end; }
+
+/* The static I/A/W specimen uses the same 1.5 em scale. */
+.measure-plot > span::before {
+  content: ''; grid-column: 2; grid-row: 1; height: 1px;
+  background: linear-gradient(to right,var(--accent) var(--position),var(--line) var(--position));
+}
+.measure-plot > span::after { content: attr(data-advance); grid-column: 3; grid-row: 1; }
+
+@media (max-width: 760px) {
+  .measure-next { min-height: 44px; margin-block: -12px; }
+  .measure-row { min-height: 38px; }
+  .measure-plot { --measure-row: 38px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="gsap"] .measure-next::after { transition: transform 180ms ease-out; }
+  [data-motion="gsap"] .measure-plot { --measure-tween: 210ms cubic-bezier(.22,.7,.2,1); }
+  [data-motion="gsap"] .measure-plot[data-lines]::before,
+  [data-motion="gsap"] .measure-plot[data-lines]::after { transition: clip-path var(--measure-tween); }
+  [data-motion="gsap"] .measure-marker { transition: left var(--measure-tween), color 150ms; }
+  [data-motion="gsap"] .measure-strand { transition: width var(--measure-tween), background-color 150ms; }
+  [data-motion="gsap"] .measure-row[data-turn] :is(.measure-glyph,.measure-reading) {
+    animation-duration: 150ms; animation-timing-function: ease-out;
+  }
+  [data-motion="gsap"] .measure-row[data-turn="a"] :is(.measure-glyph,.measure-reading) { animation-name: measure-rise; }
+  [data-motion="gsap"] .measure-row[data-turn="b"] :is(.measure-glyph,.measure-reading) { animation-name: measure-drop; }
+}
+@keyframes measure-rise { from { opacity: .3; transform: translateY(3px); } }
+@keyframes measure-drop { from { opacity: .3; transform: translateY(-3px); } }
