@@ -1,94 +1,58 @@
-# Tsing
+# TSING FONT
 
-**Install [fonts/TsingText-family.ttc](fonts/TsingText-family.ttc). This one file contains all seven weights of the final Tsing Text family.**
+**[VIEW THE DESIGN ON BEHANCE ↗][behance]**　·　[Live type tester][tester]　·　[Download the family][zip]
 
-Tsing Text 1.010 is a wide geometric English typeface with independent lowercase letters. It contains **109 characters**: A-Z, a-z, 0-9, English punctuation, spaces and selected symbols.
+[![Original Tsing poster. “SECURITY TEAM IS #COOL” sits above rows of capitals, numerals and punctuation. View the full project on Behance.](img/tsing-original-specimen.png)][behance]
 
-- [Install all seven weights](fonts/TsingText-family.ttc) - one TTC file.
-- [Download the complete family](fonts/TsingText-family.zip) - TTC, TTF, WOFF, WOFF2, CSS and license.
-- [Try it in the browser](index.html#try).
-- [Read the installation and build guide](docs/text-family.md).
-- [See the exact character coverage](docs/english-coverage.json).
+Tsing began as a set of capitals drawn on a square grid. Jiangxue Academy and Rhyme.Q designed it for the security community. The long horizontal strokes and clipped corners of the original letters still shape the family today. The 2024 [Behance project][behance] shows the type in use.
 
-![Tsing Text: seven weights](preview/text-weights.png)
+## TSING TEXT 1.010
 
-The family retains its selected wide capitals, square turns and native spacing. Text includes real a-z lowercase outlines and tabular figures.
+The current family has seven static weights, from ExtraLight to Black. The lowercase letters have their own outlines, and every numeral has the same advance width, so columns of figures stay aligned. Each weight covers 109 characters. [See the full character set.](docs/english-coverage.json)
 
-| Weight | CSS value |
-| --- | ---: |
-| ExtraLight | 200 |
-| Light | 300 |
-| Regular | 400 |
-| Medium | 500 |
-| Bold | 700 |
-| ExtraBold | 800 |
-| Black | 900 |
+| Use | Files |
+| --- | --- |
+| Desktop | [Install the seven-weight collection (.ttc)][ttc] or choose an [individual .ttf](fonts/ttf/). Select **Tsing Text** in your application. |
+| Web | [Download the family (.zip)][zip] and keep `tsing-text.css` beside the `woff2/` and `woff/` folders. Use `font-family: "Tsing Text", sans-serif`. |
 
-For smaller interface labels, start with Medium at 16 px and check the actual screen and background. ExtraLight and Black work best at larger sizes. This remains a wide geometric design for short text and display use.
+For small interface labels, try **Medium at 16 px**. Compare it with Regular using your own text in the [live tester][tester], or inspect the [small-size specimen](preview/text-small-size.png) at 100%.
 
-Current specimens: [small sizes](preview/text-small-size.png) and [seven weights](preview/text-weights.png). Both use the final release fonts at native pixel sizes.
+<details>
+<summary>See all seven weights at 32 px and 20 px</summary>
 
-## Where the files are
+![The same Tsing letters, figures and sample line set in ExtraLight, Light, Regular, Medium, Bold, ExtraBold and Black.](preview/text-weights.png)
 
-```text
-fonts/
-  TsingText-family.ttc      Install this file for all seven weights
-  TsingText-family.zip      Complete portable package
-  tsing-text.css            Web stylesheet, WOFF2 with WOFF fallback
-  ttf/                     Seven individual desktop fonts
-  woff/                    Seven WOFF webfonts
-  woff2/                   Seven WOFF2 webfonts
-sources/
-  display/Tsing.bf          Original capital master used by the builder
-  text-latin/              Seven editable Text masters
-assets/                    Website styles, scripts and animation library
-preview/                   Two current specimens and their renderer
-tools/                     Font builders, validators and local web server
-docs/                      Family guide, coverage and validation records
-```
+</details>
 
-The format folders contain the same final designs in different file formats. Use the TTC for installation, or choose an individual TTF if an application requires it. WOFF2 and WOFF are for websites. The original capital master is a build input, not a second released family.
+## LETTER CONSTRUCTION
 
-## Installation and web use
+[![Original construction sheet for the capital A, with a circle, cap-height guides and vertical guides around its diagonals.](img/tsing-capital-construction.png)][figma]
 
-Install [TsingText-family.ttc](fonts/TsingText-family.ttc), then select **Tsing Text** and a weight in your design application. This collection contains seven static fonts; it is not a variable font.
+The original [Figma file][figma] contains the modules used to draw the capitals. To work on a glyph, inspect its construction there, then open one of the [seven editable masters](sources/text-latin/) in [Birdfont](https://birdfont.org/). The [family guide](docs/text-family.md#sources-and-builds) covers rebuilding and checking the fonts.
 
-For a website, copy the required files from `fonts/woff2/` and `fonts/woff/` with [tsing-text.css](fonts/tsing-text.css). The stylesheet tries WOFF2 first and WOFF as a fallback:
+To propose a change, [open an issue](https://github.com/jiangxue-analysis/tsing-font/issues) with the character, weight and a sample at the size where you noticed it. Drawings and pull requests are welcome.
 
-```html
-<link rel="stylesheet" href="./fonts/tsing-text.css">
-```
+<details>
+<summary>Preview, package and publish</summary>
 
-```css
-body {
-  font-family: "Tsing Text", sans-serif;
-  font-weight: 400;
-  font-synthesis: none;
-}
-```
+Run this command from the repository root, then open [the local specimen](http://127.0.0.1:8765/).
 
-## Local preview and builds
-
-The homepage uses real local webfonts, live typesetting controls, seven weight choices, character copying and local GSAP animation. Entered text stays in the browser. Layouts support mobile screens and reduced-motion settings.
-
-```powershell
-python -m pip install -r tools/requirements.txt
-python tools/build_text_family.py
-python tools/validate_text_family.py
-python tools/validate_collection.py --json docs/text-collection-validation.json
-python tools/check_site.py
-python preview/render_text_family.py
+```sh
 python tools/preview_site.py --port 8765
 ```
 
-Open `http://127.0.0.1:8765/`. The site itself needs no build step. To package existing fonts again without redrawing them, run `python tools/build_text_family.py --package-only`.
+To repackage the existing fonts, run `python tools/build_text_family.py --package-only`. Run `python tools/check_site.py` to check the site and downloads.
 
-Editable Text sources live in `sources/text-latin/`; the original capital master is `sources/display/Tsing.bf`. Builds use these project sources. See the [build guide](docs/text-family.md) before editing sources. `.cache/` contains disposable build intermediates and local dependencies; it is excluded from Git.
+The specimen is a static site. Publish `index.html` with the assets in the preview server’s [public file list](tools/preview_site.py), keeping their relative paths.
 
-Deploy `index.html`, `assets/`, `fonts/`, `docs/english-coverage.json`, `docs/text-family.md`, `licenses/TsingText-OFL.txt`, `license`, `img/logo.svg`, `img/favicon.ico`, `robots.txt`, `sitemap.xml`, `sources/display/Tsing.bf` for the Source download, and the two current specimen PNGs with their relative paths intact. Development caches and the remaining source/build files are not required by the published page.
+</details>
 
-## Contributing and license
+## LICENSE
 
-Report issues or propose glyph changes through the [project repository](https://github.com/iepn/tsing-font). The original construction material is available in the project's [Figma community file](https://www.figma.com/community/file/1369266571672278927/tsing-font). Source files can be edited with [Birdfont](https://birdfont.org/).
+Tsing is released under the [SIL Open Font License 1.1](licenses/TsingText-OFL.txt). The website’s animation library has its own [license notice](licenses/GSAP-NOTICE.txt).
 
-Tsing is distributed under the [SIL Open Font License 1.1](licenses/TsingText-OFL.txt). Bundled animation software has its own notices in [assets/vendor/README.md](assets/vendor/README.md).
+[behance]: https://www.behance.net/gallery/199536557/TSING-FONT
+[tester]: https://font.jiangxue.org/#try
+[zip]: https://font.jiangxue.org/fonts/TsingText-family.zip
+[ttc]: https://font.jiangxue.org/fonts/TsingText-family.ttc
+[figma]: https://www.figma.com/community/file/1369266571672278927/tsing-font
